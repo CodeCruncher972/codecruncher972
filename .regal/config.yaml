@@ -1,0 +1,6 @@
+rules:
+  security:
+    0xmoose-external-fetch:
+      level: error
+    0xmoose-gcp-identity:
+      level: error
