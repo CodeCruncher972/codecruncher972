@@ -101,9 +101,11 @@ scopes:
       include:
         - "Makefile"
         - ".github/workflows/**"
+    manual: null
   default_capacity: 3
   capacities:
     backend: 2
+  merge_queue_scope: sitemap-scope
 
 conflict_resolvers:
   - auto: true
