@@ -85,6 +85,13 @@ commands_restrictions:
   backport:
     conditions:
       - sender-permission >= write
+  copy:
+    conditions:
+      - or:
+          - sender-permission >= write
+          - and:
+              - sender = {{author}}
+              - from-fork
 
 scopes:
   source:
