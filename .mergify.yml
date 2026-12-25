@@ -38,7 +38,7 @@ priority_rules:
     allow_checks_interruption: true
   - name: docs-low-priority
     conditions:
-      - files ~ ^docs/
+      - files~=^docs/
     priority: low
 
 merge_protections_settings:
@@ -64,7 +64,7 @@ pull_request_rules:
   - name: Label documentation
     description: Add docs label
     conditions:
-      - files ~ ^docs/
+      - files~=^docs/
     actions:
       label:
         add:
