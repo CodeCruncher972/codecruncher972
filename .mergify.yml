@@ -58,6 +58,11 @@ merge_protections:
       - base = main
     success_conditions:
       - check-success = build
+  - name: UI Test Rule - Require 1 approval
+    description: Created via Merge Protections builder during sitemap crawl
+    if: []
+    success_conditions:
+      - "#approved-reviews-by >= 1"
 
 pull_request_rules:
   - name: Label documentation
