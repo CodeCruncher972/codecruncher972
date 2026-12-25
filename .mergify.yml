@@ -6,7 +6,6 @@ merge_queue:
   queued_label: queued-for-merge
   dequeued_label: dequeued-from-merge
   checking_label: checking-queue
-  mode: serial
 
 queue_rules:
   - name: default
@@ -92,15 +91,18 @@ scopes:
       frontend:
         include:
           - "src/**"
+          - Makefile
+          - .github/workflows/**
         exclude:
           - "src/**/*.test.ts"
       backend:
         include:
           - "api/**"
+          - Makefile
+          - .github/workflows/**
     barrier_files:
       include:
-        - "Makefile"
-        - ".github/workflows/**"
+        - '**/*'
   default_capacity: 3
   capacities:
     backend: 2
