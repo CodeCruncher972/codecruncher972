@@ -1,4 +1,117 @@
 merge_queue:
+  max_parallel_checks: 3
+  status_comments: all
+  queue_controls_comment: true
+  reset_on_external_merge: always
+  queued_label: queued-for-merge
+  dequeued_label: dequeued-from-merge
+  checking_label: checking-queue
+  mode: serial
+
+queue_rules:
+  - name: default
+    queue_conditions:
+      - base = main
+    merge_conditions:
+      - base = main
+    batch_size:
+      min: 1
+      max: 2
+    merge_method: merge
+    max_checks_retries: 1
+    checks_timeout: 1h
+  - name: urgent
+    queue_conditions:
+      - base = main
+      - label = urgent
+    merge_conditions:
+      - base = main
+    batch_size: 1
+    merge_method: squash
+    allow_inplace_checks: true
+
+priority_rules:
+  - name: urgent-priority
+    conditions:
+      - label = urgent
+    priority: high
+    allow_checks_interruption: true
+  - name: docs-low-priority
+    conditions:
+      - files ~ ^docs/
+    priority: low
+
+merge_protections_settings:
+  reporting_method: check-runs
+  post_comment: true
+  auto_merge_conditions: true
+
+merge_protections:
+  - name: Require one approval
+    description: At least one approval on main
+    if:
+      - base = main
+    success_conditions:
+      - "#approved-reviews-by >= 1"
+  - name: Require build check
+    description: Build must be green
+    if:
+      - base = main
+    success_conditions:
+      - check-success = build
+
+pull_request_rules:
+  - name: Label documentation
+    description: Add docs label
+    conditions:
+      - files ~ ^docs/
+    actions:
+      label:
+        add:
+          - documentation
+  - name: Comment on urgent
+    conditions:
+      - label = urgent
+    actions:
+      comment:
+        message: "Urgent PR noted."
+
+commands_restrictions:
+  queue:
+    conditions:
+      - sender-permission >= write
+  dequeue:
+    conditions:
+      - sender-permission >= maintain
+  backport:
+    conditions:
+      - sender-permission >= write
+
+scopes:
+  source:
+    files:
+      frontend:
+        include:
+          - "src/**"
+        exclude:
+          - "src/**/*.test.ts"
+      backend:
+        include:
+          - "api/**"
+    barrier_files:
+      include:
+        - "Makefile"
+        - ".github/workflows/**"
+  default_capacity: 3
+  capacities:
+    backend: 2
+
+conflict_resolvers:
+  - auto: true
+  - paths:
+      - "docs/**"
+    strategy: union
+merge_queue:
   max_parallel_checks: 1
 
 queue_rules:
