@@ -111,12 +111,3 @@ conflict_resolvers:
   - paths:
       - "docs/**"
     strategy: union
-merge_queue:
-  max_parallel_checks: 1
-
-queue_rules:
-  - name: default
-    merge_conditions:
-      - base = main
-    queue_conditions:
-      - base = main
