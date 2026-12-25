@@ -28,7 +28,6 @@ queue_rules:
       - base = main
     batch_size: 1
     merge_method: squash
-    allow_inplace_checks: true
 
 priority_rules:
   - name: urgent-priority
