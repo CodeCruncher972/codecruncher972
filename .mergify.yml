@@ -74,6 +74,14 @@ pull_request_rules:
     actions:
       comment:
         message: "Urgent PR noted."
+  - name: Sitemap Label by file path
+    conditions:
+      - or:
+          - files ~= ^frontend/
+    actions:
+      label:
+        add:
+          - area/frontend
 
 commands_restrictions:
   queue:
